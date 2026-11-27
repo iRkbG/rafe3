@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Home · UMBB Boumerdès{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Learn · Discover · Grow</p>
+  <h1>A place to learn and move forward.</h1>
+  <p>Find university news, explore our departments and stay up to date with campus life.</p>
+  <a class="button" href="{{ url_for('departments') }}">Explore departments</a>
+</section>
+<section class="section-heading">
+  <div><p class="eyebrow">What's happening</p><h2>Latest announcements</h2></div>
+  <a href="{{ url_for('announcements') }}">See all</a>
+</section>
+<div class="cards">
+  {% for item in announcements %}
+    <article class="card"><p class="date">{{ format_date(item.created_at) }}</p><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+  {% else %}
+    <p>No announcements yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

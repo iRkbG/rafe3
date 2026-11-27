@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Announcements · UMBB Boumerdès{% endblock %}
+{% block content %}
+<p class="eyebrow">Campus news</p><h1>Announcements</h1>
+<div class="cards">
+  {% for item in announcements %}
+    <article class="card"><p class="date">{{ format_date(item.created_at) }}</p><h2>{{ item.title }}</h2><p>{{ item.body }}</p></article>
+  {% else %}<p>No announcements yet.</p>{% endfor %}
+</div>
+{% endblock %}

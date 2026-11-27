@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Departments · UMBB Boumerdès{% endblock %}
+{% block content %}
+<p class="eyebrow">Find your path</p><h1>Our departments</h1>
+<div class="cards">
+  {% for department in departments %}
+    <article class="card"><p class="eyebrow">Department</p><h2>{{ department.name }}</h2><p>{{ department.description }}</p></article>
+  {% else %}<p>No departments have been added.</p>{% endfor %}
+</div>
+{% endblock %}

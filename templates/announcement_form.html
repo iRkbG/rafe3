@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{% if announcement %}Edit{% else %}New{% endif %} announcement · UMBB Boumerdès{% endblock %}
+{% block content %}
+<section class="form-card"><p class="eyebrow">Staff area</p><h1>{% if announcement %}Edit announcement{% else %}New announcement{% endif %}</h1>
+  <form method="post">
+    <label for="title">Title</label>
+    <input id="title" name="title" maxlength="150" value="{{ announcement.title if announcement else '' }}" required>
+    <label for="body">Message</label>
+    <textarea id="body" name="body" rows="6" required>{{ announcement.body if announcement else '' }}</textarea>
+    <button class="button" type="submit">Save announcement</button>
+    <a class="cancel" href="{{ url_for('admin_announcements') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

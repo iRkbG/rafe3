@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Manage announcements · UMBB Boumerdès{% endblock %}
+{% block content %}
+<div class="section-heading"><div><p class="eyebrow">Staff area</p><h1>Manage announcements</h1></div><a class="button" href="{{ url_for('announcement_new') }}">Add announcement</a></div>
+<p><a href="{{ url_for('admin_logout') }}">Log out</a></p>
+<div class="cards">
+  {% for item in announcements %}
+    <article class="card"><p class="date">{{ format_date(item.created_at) }}</p><h2>{{ item.title }}</h2><p>{{ item.body }}</p>
+      <div class="actions"><a href="{{ url_for('announcement_edit', announcement_id=item.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('announcement_delete', announcement_id=item.id) }}" onsubmit="return confirm('Delete this announcement?')"><button class="link-button" type="submit">Delete</button></form>
+      </div>
+    </article>
+  {% else %}<p>No announcements yet.</p>{% endfor %}
+</div>
+{% endblock %}
